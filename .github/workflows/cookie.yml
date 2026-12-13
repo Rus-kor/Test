@@ -1,0 +1,26 @@
+name: Cookie APK
+on:
+  push:
+    branches: [cookie-app]
+    paths: ['MainActivity.java', 'AndroidManifest.xml', 'res/**', 'build.sh', '.github/workflows/cookie.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cookie
+          path: Cookie.apk
+          if-no-files-found: error
